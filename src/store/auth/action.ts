@@ -1,20 +1,20 @@
-import { Dispatch } from '@reduxjs/toolkit';
-import { hideLoading, showLoading } from 'react-redux-loading-bar';
-import { registerTypes, FormLoginTypes } from '@/lib/types/index';
-import { toast } from 'react-hot-toast';
+import { Dispatch } from "@reduxjs/toolkit";
+import { hideLoading, showLoading } from "react-redux-loading-bar";
+import { registerTypes, FormLoginTypes } from "@/lib/types/index";
+import { toast } from "react-hot-toast";
 import {
   registerUser,
   loginUser,
   onAuthStateChanged,
   signOut,
   getUserById,
-} from '@/lib/firebase/API';
-import { auth } from '@/lib/firebase';
-import { authSliceAction } from '@/store/auth';
-import { chatsSliceAction } from '@/store/chats';
-import { usersSliceAction } from '@/store/users';
-import { messageSliceAction } from '@/store/messages';
-import { groupsSliceAction } from '@/store/groups';
+} from "@/lib/firebase/API";
+import { auth } from "@/lib/firebase";
+import { authSliceAction } from "@/store/auth";
+import { chatsSliceAction } from "@/store/chats";
+import { usersSliceAction } from "@/store/users";
+import { messageSliceAction } from "@/store/messages";
+import { groupsSliceAction } from "@/store/groups";
 
 function asyncRegisterUser({ email, password, username }: registerTypes) {
   return async () => {
@@ -44,10 +44,10 @@ function asyncLoginUser({ email, password }: FormLoginTypes) {
       const { displayName, photoURL, about } = user[0];
 
       if (!emailVerified) {
-        return toast.error('Verify your email to activate your account');
+        return toast.error("Verify your email to activate your account");
       }
 
-      toast.success('Login successful');
+      toast.success("Login successful");
       dispatch(
         authSliceAction.setCurrentUser({
           displayName,
@@ -56,7 +56,7 @@ function asyncLoginUser({ email, password }: FormLoginTypes) {
           uid,
           about,
           emailVerified,
-        })
+        }),
       );
 
       return { error: false };
@@ -89,9 +89,9 @@ function asyncPreloaderProcess() {
               about,
               uid,
               emailVerified,
-            })
+            }),
           );
-        } catch (err) {
+        } catch {
           dispatch(authSliceAction.unSetCurrentUser());
         } finally {
           dispatch(hideLoading());

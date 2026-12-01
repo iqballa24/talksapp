@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { MdOutlineEmojiEmotions, MdSend, MdClose } from 'react-icons/md';
-import { FiPaperclip } from 'react-icons/fi';
-import { Tooltip } from 'react-tooltip';
-import { InputMessage } from '@/components/UI';
-import { useAppDispatch, useAppSelector } from '@/lib/hooks/useRedux';
-import { asyncSendMessages } from '@/store/messages/action';
+import { Fragment, memo, useEffect, useState } from "react";
+import { MdOutlineEmojiEmotions, MdSend, MdClose } from "react-icons/md";
+import { FiPaperclip } from "react-icons/fi";
+import { Tooltip } from "react-tooltip";
+import { InputMessage } from "@/components/UI";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks/useRedux";
+import { asyncSendMessages } from "@/store/messages/action";
 
-import data from '@emoji-mart/data';
-import Picker from '@emoji-mart/react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { uiActions } from '@/store/ui';
+import data from "@emoji-mart/data";
+import Picker from "@emoji-mart/react";
+import { AnimatePresence, motion } from "framer-motion";
+import { uiActions } from "@/store/ui";
 
 const FooterMessages = () => {
   const dispatch = useAppDispatch();
   const showEmoji = useAppSelector((state) => state.ui.showEmoji);
-  const [textMessage, setTextMessage] = useState<string>('');
+  const [textMessage, setTextMessage] = useState<string>("");
   const [srcImage, setSrcImage] = useState<string | null>(null);
   const [uploadImage, setUploadImage] = useState<File | null>(null);
   const { chats, auth, ui, users } = useAppSelector((state) => state);
@@ -27,7 +27,7 @@ const FooterMessages = () => {
   };
 
   const sendMessageHandler = async (text: string) => {
-    if (text === '' && !uploadImage) {
+    if (text === "" && !uploadImage) {
       return;
     }
 
@@ -39,10 +39,10 @@ const FooterMessages = () => {
         receiverId,
         image: uploadImage,
         isGroup,
-      })
+      }),
     );
-    setTextMessage('');
-    setSrcImage('');
+    setTextMessage("");
+    setSrcImage("");
     setUploadImage(null);
   };
 
@@ -69,17 +69,17 @@ const FooterMessages = () => {
   };
 
   useEffect(() => {
-    setSrcImage('');
+    setSrcImage("");
   }, [chatId]);
 
   return (
-    <React.Fragment>
+    <Fragment>
       {srcImage && (
         <span className="flex flex-row justify-between px-4 py-3 border-2">
           <img src={srcImage} alt="" className="max-w-[120px]" />
           <MdClose
             className="cursor-pointer hover:text-red"
-            onClick={() => setSrcImage('')}
+            onClick={() => setSrcImage("")}
           />
         </span>
       )}
@@ -95,7 +95,7 @@ const FooterMessages = () => {
           <Tooltip
             className="z-10"
             anchorId="emoji"
-            content={showEmoji ? 'Close' : 'Emoji'}
+            content={showEmoji ? "Close" : "Emoji"}
             place="top"
           />
         </>
@@ -114,7 +114,7 @@ const FooterMessages = () => {
             className="z-10"
             anchorId="attachIcon"
             content={`${
-              ui.language === 'en' ? 'Attach picture' : 'Lampirkan gambar'
+              ui.language === "en" ? "Attach picture" : "Lampirkan gambar"
             }`}
             place="top"
           />
@@ -124,7 +124,7 @@ const FooterMessages = () => {
           value={textMessage}
           name="message"
           placeholder={
-            ui.language === 'en' ? 'Type a message' : 'Ketikan pesan'
+            ui.language === "en" ? "Type a message" : "Ketikan pesan"
           }
           changeHandler={changeHandler}
           enterHandler={() => sendMessageHandler(textMessage)}
@@ -136,7 +136,7 @@ const FooterMessages = () => {
           <Tooltip
             className="z-10"
             anchorId="sendIcon"
-            content={`${ui.language === 'en' ? 'Send' : 'Kirim'}`}
+            content={`${ui.language === "en" ? "Send" : "Kirim"}`}
             place="top"
           />
         </>
@@ -155,14 +155,16 @@ const FooterMessages = () => {
                 emojiSize="16"
                 perLine="9"
                 previewPosition="none"
-                onEmojiSelect={(e: any) => onEmojiClick(e.native)}
+                onEmojiSelect={(e: { native: string }) =>
+                  onEmojiClick(e.native)
+                }
               />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-    </React.Fragment>
+    </Fragment>
   );
 };
 
-export default React.memo(FooterMessages);
+export default memo(FooterMessages);
