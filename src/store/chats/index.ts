@@ -8,6 +8,7 @@ export type chatsSliceTypes = {
     date: number;
     userInfo: userTypes;
   }[];
+  isLoaded: boolean;
   hasArchive: boolean;
   selectedChat: {
     chatId: string | null;
@@ -25,6 +26,7 @@ const initialState: chatsSliceTypes = {
     status: '',
     isGroup: false,
   },
+  isLoaded: false,
   hasArchive: false,
   filter: '',
   isSort: false,
@@ -36,10 +38,12 @@ const chatsSlice = createSlice({
   reducers: {
     receiveChatsUser(state, { payload }) {
       state.list = payload;
+      state.isLoaded = true;
     },
 
     resetChatsState(state) {
       state.list = [];
+      state.isLoaded = false;
       state.selectedChat = {
         chatId: null,
         status: '',
@@ -51,6 +55,10 @@ const chatsSlice = createSlice({
       state.selectedChat.chatId = payload.chatId;
       state.selectedChat.status = payload.status;
       state.selectedChat.isGroup = payload.isGroup;
+    },
+
+    closeChat(state) {
+      state.selectedChat = { chatId: null, status: '', isGroup: false };
     },
 
     toggleStatusChat(state, { payload }) {

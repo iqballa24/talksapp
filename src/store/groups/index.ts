@@ -9,6 +9,7 @@ export type groupsSliceTypes = {
     groupInfo: groupInfoTypes;
     date: number;
   }[];
+  isLoaded: boolean;
   detailMember: userTypes[];
   selectedGroup: groupInfoTypes;
 };
@@ -25,6 +26,7 @@ const initialState: groupsSliceTypes = {
     member: [],
   },
   detailMember: [],
+  isLoaded: false,
 };
 
 const groupsSlice = createSlice({
@@ -33,6 +35,7 @@ const groupsSlice = createSlice({
   reducers: {
     receiveListGroups(state, { payload }) {
       state.list = payload;
+      state.isLoaded = true;
     },
     receiveDetailMember(state, { payload }) {
       state.detailMember = payload;

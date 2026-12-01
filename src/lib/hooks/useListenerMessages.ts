@@ -10,6 +10,11 @@ const useListenerMessages = (chatId: string) => {
   const dispatch = useAppDispatch();
   const { group, chats } = useAppSelector((state) => state);
 
+  // Show the skeleton again whenever another chat is opened.
+  useEffect(() => {
+    dispatch(messageSliceAction.clearMessages());
+  }, [chatId]);
+
   useEffect(() => {
     const unsubscriber = onSnapshot(doc(db, 'chats', chatId), (doc) => {
       const res = doc.data();

@@ -4,6 +4,7 @@ import { useAppSelector } from '@/lib/hooks/useRedux';
 import { DocumentData } from '@firebase/firestore';
 import useListenerChats from '@/lib/hooks/useListenerChats';
 import { MdOutlineArchive } from 'react-icons/md';
+import { ListSkeleton } from '@/components/UI/Skeleton';
 import { Link } from 'react-router-dom';
 
 const ChatsList = () => {
@@ -11,6 +12,8 @@ const ChatsList = () => {
   const { uid: currUserId } = auth.user;
 
   useListenerChats(currUserId);
+
+  if (!chats.isLoaded) return <ListSkeleton />;
 
   if (chats.list.length === 0) {
     return (

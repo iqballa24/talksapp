@@ -31,9 +31,9 @@ const GroupsItem = ({
     );
     dispatch(groupsSliceAction.selectGroup({ ...groupInfo }));
 
-    if (size.width < 560) {
-      return navigate(`/message/${chatId}`);
-    }
+    navigate(
+      size.width < 560 ? `/message/${chatId}` : `/group/${chatId}`
+    );
   };
 
   return (

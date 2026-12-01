@@ -16,6 +16,7 @@ const ProfilePage = React.lazy(() => import('./pages/ProfilePage'));
 const SecurityPage = React.lazy(() => import('./pages/SecurityPage'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
 const MessagePage = React.lazy(() => import('./pages/MessagePage'));
+const ChatRoomPage = React.lazy(() => import('./pages/ChatRoomPage'));
 const UserPage = React.lazy(() => import('./pages/UserPage'));
 const FriendsPage = React.lazy(() => import('./pages/FriendsPage'));
 const ArchivePage = React.lazy(() => import('./pages/ArchivePage'));
@@ -49,7 +50,12 @@ function App() {
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/security" element={<SecurityPage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/message/*" element={<MessagePage />} />
+            <Route path="/chat/:chatId" element={<ChatRoomPage />} />
+            <Route
+              path="/group/:chatId"
+              element={<ChatRoomPage isGroup />}
+            />
+            <Route path="/message/:chatId" element={<MessagePage />} />
             <Route path="/detail-user/*" element={<UserPage />} />
             <Route path="/friends" element={<FriendsPage />} />
             <Route path="/archive" element={<ArchivePage />} />

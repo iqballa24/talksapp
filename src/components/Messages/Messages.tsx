@@ -3,6 +3,7 @@ import { DocumentData } from 'firebase/firestore';
 import { useAppSelector } from '@/lib/hooks/useRedux';
 import MessageItem from '@/components/Messages/MessageItem';
 import useListenerMessages from '@/lib/hooks/useListenerMessages';
+import { MessagesSkeleton } from '@/components/UI/Skeleton';
 import { formatedDate } from '@/utils/formatedDate';
 
 const Messages = () => {
@@ -46,6 +47,7 @@ const Messages = () => {
           ? `Messages to ${name} are not end-to-end encrypted. So don't send private chats and things that are confidential (ex: ID card, password, etc)`
           : `Pesan ke ${name} tidak dienkripsi end-to-end. Jadi jangan mengirim percakapan pribadi dan hal-hal yang bersifat rahasia (ex: KTP, password, dll)`}
       </span>
+      {!messages.isLoaded && <MessagesSkeleton />}
       {groupDates.map((date, index) => (
         <div key={index}>
           <span className="flex justify-center mb-7">

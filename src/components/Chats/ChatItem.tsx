@@ -3,7 +3,7 @@ import { ChatItemProps } from '@/lib/types/PropTypes';
 import { formatedDate } from '@/utils/formatedDate';
 import { DocumentData } from 'firebase/firestore';
 import { chatsSliceAction } from '@/store/chats';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '@/lib/hooks/useRedux';
 import useWindowSize from '@/lib/hooks/useWindowSize';
 import { usersSliceAction } from '@/store/users';
@@ -17,6 +17,7 @@ const ChatItem: React.FC<ChatItemProps> = ({
 }) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const date = formatedDate({ time, showTime: false, showTodayTime: true });
   const size = useWindowSize();
 
@@ -54,9 +55,9 @@ const ChatItem: React.FC<ChatItemProps> = ({
         email,
       })
     );
-    if (size.width < 560) {
-      return navigate(`/message/${chatId}`);
-    }
+    if (size.width < 560) return navigate(`/message/${chatId}`);
+    // Stay on the archive list when opening an archived chat.
+    if (!pathname.startsWith('/archive')) navigate(`/chat/${chatId}`);
   };
 
   return (

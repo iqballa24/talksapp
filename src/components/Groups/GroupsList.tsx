@@ -2,12 +2,15 @@ import React from 'react';
 import { useAppSelector } from '@/lib/hooks/useRedux';
 import useListenerGroups from '@/lib/hooks/useListenerGroups';
 import GroupsItem from '@/components/Groups/GroupsItem';
+import { ListSkeleton } from '@/components/UI/Skeleton';
 import { DocumentData } from 'firebase/firestore';
 
 const GroupsList = () => {
   const { ui, auth, group } = useAppSelector((state) => state);
 
   useListenerGroups(auth.user.uid);
+
+  if (!group.isLoaded) return <ListSkeleton />;
 
   if (group.list.length === 0) {
     return (
