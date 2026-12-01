@@ -1,4 +1,4 @@
-import { auth, storage } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
 import {
   collection,
   DocumentData,
@@ -27,7 +27,7 @@ import {
 } from "firebase/auth";
 import { db } from "@/lib/firebase";
 import { registerTypes, FormLoginTypes } from "@/lib/types/index";
-import { getDownloadURL, ref, uploadBytesResumable } from "firebase/storage";
+import { uploadImage } from "@/lib/cloudinary";
 import { v4 as uuidv4 } from "uuid";
 
 const registerUser = async ({ email, password, username }: registerTypes) => {
@@ -185,24 +185,21 @@ const updateDocumentUsers = async (uid: string, data: DocumentData) => {
   }
 };
 
-const uploadProfileImage = async ({ uid, displayName, file }: DocumentData) => {
-  const storageRef = ref(storage, `${displayName + uid}`);
+const uploadProfileImage = async ({ uid, file }: DocumentData) => {
   const user = auth.currentUser!;
 
   try {
-    const res = await uploadBytesResumable(storageRef, file).then(() => {
-      return getDownloadURL(storageRef).then(async (downloadURL) => {
-        await updateProfile(user, {
-          photoURL: downloadURL,
-        });
-        await setDoc(
-          doc(db, "users", uid),
-          { photoURL: downloadURL },
-          { merge: true },
-        );
-
-        return downloadURL;
+    const res = await uploadImage(file).then(async (downloadURL) => {
+      await updateProfile(user, {
+        photoURL: downloadURL,
       });
+      await setDoc(
+        doc(db, "users", uid),
+        { photoURL: downloadURL },
+        { merge: true },
+      );
+
+      return downloadURL;
     });
     return res;
   } catch (err) {
@@ -216,13 +213,9 @@ const uploadProfileImage = async ({ uid, displayName, file }: DocumentData) => {
 };
 
 const uploadFile = async ({ file }: DocumentData) => {
-  const storageRef = ref(storage, `${+new Date()}`);
-
   try {
-    const res = await uploadBytesResumable(storageRef, file).then(() => {
-      return getDownloadURL(storageRef).then((downloadURL) => {
-        return downloadURL;
-      });
+    const res = await uploadImage(file).then((downloadURL) => {
+      return downloadURL;
     });
 
     return res;
@@ -398,31 +391,28 @@ const deleteRequestFriend = async (uid: string) => {
 const createGroup = async ({ subject, description, photo }: DocumentData) => {
   const user = auth.currentUser!;
   const id = uuidv4();
-  const storageRef = ref(storage, `${subject + id}`);
 
   try {
-    await uploadBytesResumable(storageRef, photo).then(() => {
-      return getDownloadURL(storageRef).then(async (downloadURL) => {
-        await setDoc(doc(db, "groups", id), {
-          idGroup: id,
-          subject,
-          description,
-          photoURL: downloadURL,
-          member: [user.uid],
-          createdBy: user.uid,
-          createdAt: serverTimestamp(),
-        });
-
-        await updateDoc(doc(db, "usersGroups", user.uid), {
-          [id + ".idGroup"]: id,
-          [id + ".invitedBy"]: user.uid,
-          [id + ".status"]: "accept",
-          [id + ".date"]: serverTimestamp(),
-          [id + ".lastMessage"]: "",
-        });
-
-        await setDoc(doc(db, "chats", id), { messages: [] });
+    await uploadImage(photo).then(async (downloadURL) => {
+      await setDoc(doc(db, "groups", id), {
+        idGroup: id,
+        subject,
+        description,
+        photoURL: downloadURL,
+        member: [user.uid],
+        createdBy: user.uid,
+        createdAt: serverTimestamp(),
       });
+
+      await updateDoc(doc(db, "usersGroups", user.uid), {
+        [id + ".idGroup"]: id,
+        [id + ".invitedBy"]: user.uid,
+        [id + ".status"]: "accept",
+        [id + ".date"]: serverTimestamp(),
+        [id + ".lastMessage"]: "",
+      });
+
+      await setDoc(doc(db, "chats", id), { messages: [] });
     });
   } catch (err) {
     if (err instanceof Error) {
@@ -581,19 +571,16 @@ const sendMessageGroup = async ({
   }
 };
 
-const updateProfileGroup = async ({ id, subject, file }: DocumentData) => {
-  const storageRef = ref(storage, `${subject + id}`);
+const updateProfileGroup = async ({ id, file }: DocumentData) => {
   try {
-    const res = await uploadBytesResumable(storageRef, file).then(() => {
-      return getDownloadURL(storageRef).then(async (downloadURL) => {
-        await setDoc(
-          doc(db, "groups", id),
-          { photoURL: downloadURL },
-          { merge: true },
-        );
+    const res = await uploadImage(file).then(async (downloadURL) => {
+      await setDoc(
+        doc(db, "groups", id),
+        { photoURL: downloadURL },
+        { merge: true },
+      );
 
-        return downloadURL;
-      });
+      return downloadURL;
     });
     return res;
   } catch (err) {
