@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/useRedux';
 import { Dialog, Transition } from '@headlessui/react';
 import { Buttons } from '@/components/UI';
@@ -14,9 +14,20 @@ const ModalSettingLang: React.FC<ModalProps> = ({ onClose, isShow }) => {
     { id: 'en', name: 'English' },
   ];
 
+  const [selected, setSelected] = useState(language);
+
+  // Start from the saved language every time the modal opens.
+  useEffect(() => {
+    if (isShow) setSelected(language);
+  }, [isShow]);
+
   const changeLanguageHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const language = e.target.value;
-    dispatch(uiActions.changeLanguage(language));
+    setSelected(e.target.value);
+  };
+
+  const applyHandler = () => {
+    if (selected !== language) dispatch(uiActions.changeLanguage(selected));
+    onClose();
   };
 
   return (
@@ -53,7 +64,7 @@ const ModalSettingLang: React.FC<ModalProps> = ({ onClose, isShow }) => {
                         name="theme"
                         value={item.id}
                         onChange={changeLanguageHandler}
-                        checked={language === item.id}
+                        checked={selected === item.id}
                         className="cursor-pointer"
                       />
                       <label htmlFor={item.id} className="cursor-pointer">{item.name}</label>
@@ -61,7 +72,7 @@ const ModalSettingLang: React.FC<ModalProps> = ({ onClose, isShow }) => {
                   ))}
                 </div>
                 <div className="flex justify-end space-x-2 mt-4">
-                  <Buttons type="button" title="OK" onClick={onClose} isPrimary>
+                  <Buttons type="button" title="OK" onClick={applyHandler} isPrimary>
                     OK
                   </Buttons>
                 </div>

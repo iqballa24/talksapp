@@ -1,4 +1,4 @@
-import React, { Fragment, useRef } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useAppSelector, useAppDispatch } from '@/lib/hooks/useRedux';
 import { Dialog, Transition } from '@headlessui/react';
 import { Buttons } from '@/components/UI';
@@ -12,12 +12,23 @@ const ModalSettingTheme: React.FC<ModalProps> = ({
   const theme = ['Dark', 'Light'];
   const dispatch = useAppDispatch();
   const { isDarkMode, language } = useAppSelector((state) => state.ui);
-  const themeSelected = useRef(isDarkMode ? 'Dark' : 'Light');
+  const current = isDarkMode ? 'Dark' : 'Light';
+  const [selected, setSelected] = useState(current);
+
+  // Start from the saved theme every time the modal opens.
+  useEffect(() => {
+    if (isShow) setSelected(current);
+  }, [isShow]);
 
   const changeThemeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const isDark = e.target.value === 'Dark';
-    themeSelected.current = e.target.value;
-    dispatch(uiActions.toggleTheme(isDark));
+    setSelected(e.target.value);
+  };
+
+  const applyHandler = () => {
+    if (selected !== current) {
+      dispatch(uiActions.toggleTheme(selected === 'Dark'));
+    }
+    onClose();
   };
 
   return (
@@ -53,7 +64,7 @@ const ModalSettingTheme: React.FC<ModalProps> = ({
                         name="theme"
                         value={item}
                         onChange={changeThemeHandler}
-                        checked={themeSelected.current === item}
+                        checked={selected === item}
                         className="cursor-pointer"
                       />
                       <label htmlFor={item} className="cursor-pointer">{item}</label>
@@ -61,7 +72,7 @@ const ModalSettingTheme: React.FC<ModalProps> = ({
                   ))}
                 </div>
                 <div className="flex justify-end space-x-2 mt-4">
-                  <Buttons type="button" title="OK" onClick={onClose} isPrimary>
+                  <Buttons type="button" title="OK" onClick={applyHandler} isPrimary>
                     OK
                   </Buttons>
                 </div>
