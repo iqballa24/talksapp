@@ -16,7 +16,7 @@ const GroupsList = () => {
     return (
       <p className="font-light text-sm text-center text-dark-secondary dark:text-grey mt-5">
         {ui.language === 'en'
-          ? '-- You don`t have any groups yet --'
+          ? "-- You don't have any groups yet --"
           : '-- Anda belum memiliki grup --'}
       </p>
     );

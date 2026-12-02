@@ -42,35 +42,30 @@ const ContentSettings = () => {
       id: 1,
       name: language === 'en' ? 'Theme' : 'Tema',
       onClick: toggleModalTheme,
-      duration: 0.4,
       icon: MdInvertColors,
     },
     {
       id: 2,
-      name: language === 'en' ? 'Accent Colors' : 'Warna Aksen',
+      name: language === 'en' ? 'Accent color' : 'Warna aksen',
       onClick: toggleModalColors,
-      duration: 0.7,
       icon: MdColorLens,
     },
     {
       id: 3,
       name: language === 'en' ? 'Language' : 'Bahasa',
       onClick: toggleModalLang,
-      duration: 1,
       icon: MdLanguage,
     },
     {
       id: 4,
       name: language === 'en' ? 'Security' : 'Keamanan',
       onClick: () => navigate('/security'),
-      duration: 1.3,
       icon: MdSecurity,
     },
     {
       id: 5,
       name: language === 'en' ? 'About' : 'Tentang',
       onClick: () => navigate('/about'),
-      duration: 1.6,
       icon: MdOutlineHelp,
     },
   ];
@@ -82,7 +77,6 @@ const ContentSettings = () => {
         {menusSetting.map((menu) => (
           <ItemMenuSetting
             key={menu.id}
-            duration={menu.duration}
             onClick={menu.onClick}
           >
             <menu.icon size={22} className="text-gray-400" />

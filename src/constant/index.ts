@@ -29,7 +29,7 @@ const menuProfile: MenuProfileTypes[] = [
 
 const securityPageContent: securityContentTypes = {
   en: {
-    title: 'Your chats aren`t private',
+    title: "Your chats aren't private",
     description:
       'End-to-end encryption keeps your personal messages and calls between you and the people you choose. Not even WhatsApp can read or listen to them. This includes your:',
     featured: [
@@ -59,7 +59,7 @@ const securityPageContent: securityContentTypes = {
         text: 'Status updates',
       },
     ],
-    content: `<p>Yupp, those are the benefits will you get if you are using WhatsApp Web &#128513;. TalksApp web does not secure your chats and not using End-to-end encryption for keeps your personal messages. TalksApp web is just for a personal project and not used for commercialization</p>`,
+    content: `<p>Yup, those are the benefits you get when using WhatsApp Web &#128513;. TalksApp Web does not secure your chats and does not use end-to-end encryption to protect your personal messages. TalksApp Web is a personal project and is not used for commercial purposes.</p>`,
   },
   id: {
     title: 'Obrolan Anda tidak bersifat pribadi',
@@ -92,7 +92,7 @@ const securityPageContent: securityContentTypes = {
         text: 'Pembaruan status',
       },
     ],
-    content: `<p>Yupp, itulah keuntungan yang akan kamu dapatkan jika menggunakan WhatsApp Web &#128513;. Web TalksApp tidak mengamankan obrolan Anda dan tidak menggunakan enkripsi End-to-end untuk menyimpan pesan pribadi Anda. Web TalksApp hanya untuk proyek pribadi dan tidak digunakan untuk komersialisasi</p>`,
+    content: `<p>Yup, itulah keuntungan yang Anda dapatkan saat menggunakan WhatsApp Web &#128513;. TalksApp Web tidak mengamankan obrolan Anda dan tidak menggunakan enkripsi end-to-end untuk melindungi pesan pribadi Anda. TalksApp Web adalah proyek pribadi dan tidak digunakan untuk tujuan komersial.</p>`,
   },
 };
 
@@ -100,7 +100,7 @@ const aboutPageContent: aboutPage = {
   en: {
     logo: Logo,
     version: 'Version 1.0',
-    content: `<p>TalksApp is a web that can be used to send messages and stay in touch with friends and family, anytime and anywhere. The user interface TalksApp is similar to WhatsApp, but not all WhatsApp features are in TalksApp. It is only used for personal projects and not for commercial purposes.</p><br/><p>If you have any questions or interest in working with me, you can contact me on contact below:</p>`,
+    content: `<p>TalksApp is a web app for sending messages and stay in touch with friends and family, anytime and anywhere. TalksApp's interface is similar to WhatsApp, but not every WhatsApp feature is available. It is a personal project and not for commercial use.</p><br/><p>If you have any questions or are interested in working with me, you can reach me through the contacts below:</p>`,
     contactList: [
       {
         id: 'email',
@@ -128,7 +128,7 @@ const aboutPageContent: aboutPage = {
   id: {
     logo: Logo,
     version: 'Versi 1.0',
-    content: `<p>TalksApp adalah web yang dapat digunakan untuk mengirim pesan dan tetap terhubung dengan teman dan keluarga, kapan pun dan di mana pun. Antarmuka pengguna TalksApp mirip dengan WhatsApp, tetapi tidak semua fitur WhatsApp ada di TalksApp. Ini hanya digunakan untuk proyek pribadi dan bukan untuk tujuan komersial.</p><br/><p>Jika Anda memiliki pertanyaan atau minat untuk bekerja sama dengan saya, Anda dapat menghubungi saya di bawah ini:</p>`,
+    content: `<p>TalksApp adalah aplikasi web untuk mengirim pesan dan tetap terhubung dengan teman dan keluarga, kapan pun dan di mana pun. Antarmuka pengguna TalksApp mirip dengan WhatsApp, tetapi tidak semua fitur WhatsApp ada di TalksApp. Ini adalah proyek pribadi dan tidak untuk tujuan komersial.</p><br/><p>Jika Anda memiliki pertanyaan atau minat untuk bekerja sama dengan saya, Anda dapat menghubungi saya di bawah ini:</p>`,
     contactList: [
       {
         id: 'email',
@@ -156,8 +156,8 @@ const aboutPageContent: aboutPage = {
 };
 
 const notificationPrivacy = {
-  en: 'Messages to self are not end-to-end encrypted. So don`t send private chats and things that are confidential (ex: ID card, password, etc)',
-  id: 'Pesan ke diri sendiri tidak dienkripsi end-to-end. Jadi jangan mengirim percakapan pribadi dan hal-hal yang bersifat rahasia (ex: KTP, password, dll)',
+  en: 'Messages to self are not end-to-end encrypted. Do not send private conversations or confidential information (e.g. ID cards, passwords).',
+  id: 'Pesan ke diri sendiri tidak dienkripsi end-to-end. Jangan mengirim percakapan pribadi atau informasi rahasia (contoh: KTP, kata sandi).',
 };
 
 const colors: string[] = [

@@ -2,7 +2,6 @@ import { EditAvatar, Editbox } from '@/components/Profile';
 import { Buttons, Header } from '@/components/UI';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/useRedux';
 import { asyncCreateNewGroup } from '@/store/groups/action';
-import { motion } from 'framer-motion';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -51,17 +50,12 @@ const CreateGroupPage = () => {
     }
   };
 
-  const titlePage = language === 'en' ? 'Create new Group' : 'Buat grup baru';
+  const titlePage = language === 'en' ? 'Create new group' : 'Buat grup baru';
 
   return (
     <>
       <Header name={titlePage} pathBack="/groups" />
-      <motion.section
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{
-          default: { ease: 'linear' },
-        }}
+      <section
         className="flex flex-col bg-grey-secondary dark:bg-dark-third h-full"
       >
         <EditAvatar img={img} onImgChange={imgChangeHandler} />
@@ -88,7 +82,7 @@ const CreateGroupPage = () => {
             {titlePage}
           </Buttons>
         </div>
-      </motion.section>
+      </section>
     </>
   );
 };

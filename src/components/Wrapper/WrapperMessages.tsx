@@ -21,13 +21,13 @@ const WrapperMessages: React.FC<{ children: React.ReactElement[] }> = ({
             <h1 className="text-3xl mb-3">TalksApp Web</h1>
             <p className="text-sm font-light">
               {language === 'en'
-                ? 'Send and receive messages must keeping connect to internet.'
-                : 'Mengirim dan menerima pesan harus tetap terhubung ke internet.'}
+                ? 'Stay connected to the internet to send and receive messages.'
+                : 'Tetap terhubung ke internet untuk mengirim dan menerima pesan.'}
             </p>
             <p className="text-sm font-light">
               {language === 'en'
-                ? 'Use TalksApp web on up to 4 linked devices or more at the same time.'
-                : 'Gunakan web TalksApp di 4 perangkat tertaut atau lebih secara bersamaan.'}
+                ? 'Use TalksApp Web on up to 4 linked devices at the same time.'
+                : 'Gunakan TalksApp Web di hingga 4 perangkat tertaut secara bersamaan.'}
             </p>
           </div>
         </div>

@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { HiLockOpen } from 'react-icons/hi';
 import { Header } from '@/components/UI';
 import { securityPageContent } from '@/constant';
@@ -16,9 +15,7 @@ const SecurityPage = () => {
   return (
     <>
       <Header name={nameHeader} pathBack="/settings" />
-      <motion.section
-        initial={{ y: 70 }}
-        animate={{ y: 0 }}
+      <section
         className="flex flex-col space-y-5 py-5 px-5 sm:px-7 overflow-y-scroll"
       >
         <div className="flex justify-center py-5">
@@ -49,7 +46,7 @@ const SecurityPage = () => {
           className="text-sm text-dark-secondary dark:text-grey/50 leading-6"
           dangerouslySetInnerHTML={{ __html: content.content }}
         />
-      </motion.section>
+      </section>
     </>
   );
 };

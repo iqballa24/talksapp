@@ -25,7 +25,7 @@ const GroupsPage = () => {
 
   return (
     <>
-      <Header name="Groups" pathBack="/" />
+      <Header name={language === 'en' ? 'Groups' : 'Grup'} pathBack="/" />
       <div className="relative w-full h-full">
         <button
           type="button"
@@ -38,7 +38,7 @@ const GroupsPage = () => {
         <Tooltip
           className="z-20"
           anchorId="group"
-          content={language === 'en' ? 'Create groups' : 'Buat grup'}
+          content={language === 'en' ? 'Create group' : 'Buat grup'}
         />
         <GroupsList />
       </div>

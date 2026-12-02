@@ -8,7 +8,6 @@ import {
   MdLogout,
   MdSettings,
 } from 'react-icons/md';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Searchbar } from '@/components/UI';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/useRedux';
 import { messageSliceAction } from '@/store/messages';
@@ -75,25 +74,18 @@ const HeaderGroup = () => {
           anchorId="detailUser"
           content={
             ui.language === 'en'
-              ? `See ${selectedGroup.subject}'s`
+              ? `See ${selectedGroup.subject} details`
               : `Lihat detail ${selectedGroup.subject}`
           }
           place="bottom"
         />
       </div>
       <div className="relative flex flex-row gap-5 justify-center items-center text-dark-secondary dark:text-grey h-full">
-        <AnimatePresence>
+        <>
           {showSearch ? (
-            <motion.div
+            <div
               key="searchbar"
-              initial={{ width: 0 }}
-              animate={{ width: '100%' }}
-              exit={{ opacity: 0 }}
-              transition={{
-                stiffness: 260,
-                damping: 20,
-              }}
-              className="flex flex-row items-center"
+              className="flex flex-row items-center w-full"
             >
               <Searchbar
                 onSearch={onSearch}
@@ -105,7 +97,7 @@ const HeaderGroup = () => {
                 onClick={toggleSearch}
                 className="cursor-pointer hover:text-red-400"
               />
-            </motion.div>
+            </div>
           ) : (
             <MdSearch
               size={22}
@@ -113,7 +105,7 @@ const HeaderGroup = () => {
               onClick={toggleSearch}
             />
           )}
-        </AnimatePresence>
+        </>
         {isAdmin ? (
           <button
             type="button"
@@ -123,7 +115,7 @@ const HeaderGroup = () => {
             <Tooltip
               className="z-20"
               anchorId="settings"
-              content={ui.language === 'en' ? `Setting's` : `Pengaturan`}
+              content={ui.language === 'en' ? `Group settings` : `Pengaturan grup`}
               place="bottom"
             />
           </button>
@@ -133,7 +125,7 @@ const HeaderGroup = () => {
             <Tooltip
               className="z-20"
               anchorId="exit"
-              content={ui.language === 'en' ? `Leave group` : `Keluar group`}
+              content={ui.language === 'en' ? `Leave group` : `Keluar grup`}
               place="bottom"
             />
           </button>

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Buttons, Header } from '@/components/UI';
 import { EditAvatar, Editbox } from '@/components/Profile';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/useRedux';
@@ -14,7 +13,7 @@ const EditGroupPage = () => {
   const { selectedGroup } = group;
 
   const titlePage =
-    ui.language === 'en' ? "Setting's group" : 'Pengaturan group';
+    ui.language === 'en' ? 'Group settings' : 'Pengaturan grup';
 
   const size = useWindowSize();
   const pathBack =
@@ -65,25 +64,20 @@ const EditGroupPage = () => {
   return (
     <>
       <Header name={titlePage} pathBack={pathBack} />
-      <motion.section
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{
-          default: { ease: 'linear' },
-        }}
+      <section
         className="flex flex-col bg-grey-secondary dark:bg-dark-third h-full"
       >
         <EditAvatar img={img} onImgChange={imgChangeHandler} />
         <div className="flex flex-col justify-between h-full pb-6">
           <div className="flex flex-col">
             <Editbox
-              title="Subject"
+              title={ui.language === 'en' ? 'Subject' : 'Nama grup'}
               value={subject}
               onChange={subjectChangeHandler}
               onSave={onSaveHandler}
             />
             <Editbox
-              title="Description"
+              title={ui.language === 'en' ? 'Description' : 'Deskripsi'}
               value={description}
               onChange={descriptionChangeHandler}
               onSave={onSaveHandler}
@@ -98,11 +92,11 @@ const EditGroupPage = () => {
               isFull
               onClick={() => console.log()}
             >
-              Delete group
+              {ui.language === 'en' ? 'Delete group' : 'Hapus grup'}
             </Buttons>
           </div>
         </div>
-      </motion.section>
+      </section>
     </>
   );
 };

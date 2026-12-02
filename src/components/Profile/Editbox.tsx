@@ -11,7 +11,7 @@ const Editbox: React.FC<EditBoxProps> = ({
   onChange,
   onSave,
 }) => {
-  const { accentColor } = useAppSelector((state) => state.ui);
+  const { accentColor, language } = useAppSelector((state) => state.ui);
   const selectedColor = configColors[accentColor as keyof typeof configColors];
   const textColor = selectedColor.textColor.default;
   const borderBInput = selectedColor.borderInput;
@@ -57,7 +57,7 @@ const Editbox: React.FC<EditBoxProps> = ({
             <Tooltip
               className="z-20"
               anchorId={`${title}-edit`}
-              content="Click to save"
+              content={language === 'en' ? 'Click to save' : 'Klik untuk menyimpan'}
               place="right"
             />
           </>
@@ -72,7 +72,7 @@ const Editbox: React.FC<EditBoxProps> = ({
             <Tooltip
               className="z-20"
               anchorId={`${title}-done`}
-              content="Click to edit"
+              content={language === 'en' ? 'Click to edit' : 'Klik untuk mengubah'}
               place="right"
             />
           </>

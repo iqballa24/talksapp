@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Buttons, Input } from '@/components/UI';
 
 import { FormValues, FormLoginTypes } from '@/lib/types';
+import { t } from '@/lib/i18n';
 
 const FormLogin: React.FC<{
   submitHandler: (data: FormLoginTypes) => void;
@@ -22,29 +23,29 @@ const FormLogin: React.FC<{
     <form className="flex flex-col space-y-7">
       <Input
         type="email"
-        label="Email address"
-        placeholder="Your email address"
+        label={t('Email address', 'Alamat email')}
+        placeholder={t('Your email address', 'Alamat email Anda')}
         form={{
           control,
           name: 'email',
           rules: {
-            required: 'Email field is required',
+            required: t('Email is required', 'Email wajib diisi'),
             pattern: {
               value: /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/i,
-              message: 'Email must be a valid email',
+              message: t('Enter a valid email address', 'Masukkan alamat email yang valid'),
             },
           },
         }}
       />
       <Input
         type="password"
-        label="Password"
-        placeholder="Your password"
+        label={t('Password', 'Kata sandi')}
+        placeholder={t('Your password', 'Kata sandi Anda')}
         form={{
           control,
           name: 'password',
           rules: {
-            required: 'Password field is required',
+            required: t('Password is required', 'Kata sandi wajib diisi'),
             pattern: {
               value: /^(?=.*[A-Z])(?=.*\d)[\w@$!%*?&]{6,}$/g,
               message:
@@ -59,7 +60,7 @@ const FormLogin: React.FC<{
         isPrimary
         onClick={handleSubmit(submitHandler)}
       >
-        {isSubmitting ? 'Loading...' : 'Login'}
+        {isSubmitting ? t('Loading...', 'Memuat...') : t('Log in', 'Masuk')}
       </Buttons>
     </form>
   );

@@ -13,19 +13,20 @@ import { Dispatch } from '@reduxjs/toolkit';
 import { DocumentData } from 'firebase/firestore';
 import toast from 'react-hot-toast';
 import { hideLoading, showLoading } from 'react-redux-loading-bar';
+import { t } from '@/lib/i18n';
 
 function asyncCreateNewGroup({ subject, description, photo }: DocumentData) {
   return async () => {
     try {
-      if (!photo) throw Error('Upload profile picture first');
-      if (subject === '') throw Error('Set your group subject');
+      if (!photo) throw Error(t('Upload a group picture first', 'Unggah foto grup terlebih dahulu'));
+      if (subject === '') throw Error(t('Set your group name', 'Isi nama grup terlebih dahulu'));
 
       const promise = createGroup({ subject, description, photo });
 
       toast.promise(promise, {
-        loading: 'Loading...',
-        success: 'New group successfully added',
-        error: 'Failed to add a new group',
+        loading: t('Loading...', 'Memuat...'),
+        success: t('New group successfully added', 'Grup baru berhasil dibuat'),
+        error: t('Failed to add a new group', 'Gagal membuat grup baru'),
       });
 
       await promise;
@@ -34,7 +35,7 @@ function asyncCreateNewGroup({ subject, description, photo }: DocumentData) {
       if (err instanceof Error) {
         toast.error(err.message);
       } else {
-        toast.error('Something went wrong');
+        toast.error(t('Something went wrong', 'Terjadi kesalahan'));
         console.log('Unexpected error', err);
       }
       return false;
@@ -55,7 +56,7 @@ function asyncGetDetailMember(member: string[]) {
       if (err instanceof Error) {
         toast.error(err.message);
       } else {
-        toast.error('Something went wrong');
+        toast.error(t('Something went wrong', 'Terjadi kesalahan'));
         console.log('Unexpected error', err);
       }
     } finally {
@@ -73,7 +74,7 @@ function asyncAddNewMembers(uid: string) {
     const checkUserHasAdd = group.selectedGroup.member.includes(uid);
 
     try {
-      if (checkUserHasAdd) throw new Error('User has added');
+      if (checkUserHasAdd) throw new Error(t('User has already been added', 'Pengguna sudah ditambahkan'));
 
       const promise = sendRequestMember({
         uid,
@@ -82,9 +83,9 @@ function asyncAddNewMembers(uid: string) {
       });
 
       toast.promise(promise, {
-        loading: 'Loading..',
-        success: 'Member added successfully',
-        error: 'Failed',
+        loading: t('Loading...', 'Memuat...'),
+        success: t('Member added successfully', 'Anggota berhasil ditambahkan'),
+        error: t('Failed', 'Gagal'),
       });
 
       dispatch(groupsSliceAction.addMember(uid));
@@ -94,7 +95,7 @@ function asyncAddNewMembers(uid: string) {
       if (err instanceof Error) {
         toast.error(err.message);
       } else {
-        toast.error('Something went wrong');
+        toast.error(t('Something went wrong', 'Terjadi kesalahan'));
         console.log('Unexpected error', err);
       }
     }
@@ -108,16 +109,16 @@ function asyncUpdateImageGroup({ id, subject, file }: DocumentData) {
     }
 
     if (file.size > 2000000) {
-      return toast.error('Please select image size less than 2 MB');
+      return toast.error(t('Please select an image smaller than 2 MB', 'Pilih gambar dengan ukuran kurang dari 2 MB'));
     }
 
     try {
       const promise = updateProfileGroup({ id, subject, file });
 
       toast.promise(promise, {
-        loading: 'Loading..',
-        success: 'Photo changed successfully',
-        error: 'Error when uploading',
+        loading: t('Loading...', 'Memuat...'),
+        success: t('Photo changed successfully', 'Foto berhasil diubah'),
+        error: t('Failed to upload photo', 'Gagal mengunggah foto'),
       });
 
       const res = await promise;
@@ -127,7 +128,7 @@ function asyncUpdateImageGroup({ id, subject, file }: DocumentData) {
       if (err instanceof Error) {
         toast.error(err.message);
       } else {
-        toast.error('Ops, Something went wrong');
+        toast.error(t('Oops, something went wrong', 'Ups, terjadi kesalahan'));
         console.log('Unexpected error', err);
       }
     }
@@ -140,9 +141,9 @@ function asyncUpdateGroup(id: string, data: DocumentData) {
       const promise = updateDocument({ collection: 'groups', data, id });
 
       toast.promise(promise, {
-        loading: 'Loading..',
-        success: 'Saved',
-        error: 'Failed',
+        loading: t('Loading...', 'Memuat...'),
+        success: t('Saved', 'Tersimpan'),
+        error: t('Failed', 'Gagal'),
       });
 
       const res = promise;
@@ -155,7 +156,7 @@ function asyncUpdateGroup(id: string, data: DocumentData) {
       if (err instanceof Error) {
         toast.error(err.message);
       } else {
-        toast.error('Ops, Something went wrong');
+        toast.error(t('Oops, something went wrong', 'Ups, terjadi kesalahan'));
         console.log('Unexpected error', err);
       }
     }
@@ -168,7 +169,7 @@ function asyncLeaveGroup() {
     const idGroup = group.selectedGroup.idGroup;
     const idUser = auth.user.uid;
 
-    toast.success('You have left the group');
+    toast.success(t('You have left the group', 'Anda telah keluar dari grup'));
 
     const newListGroup = group.list.filter((item) => item.idGroup !== idGroup);
 
@@ -191,7 +192,7 @@ function asyncLeaveGroup() {
       if (err instanceof Error) {
         toast.error(err.message);
       } else {
-        toast.error('Ops, Something went wrong');
+        toast.error(t('Oops, something went wrong', 'Ups, terjadi kesalahan'));
         console.log('Unexpected error', err);
       }
     }

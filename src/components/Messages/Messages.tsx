@@ -44,8 +44,8 @@ const Messages = () => {
     <div className="bg-chat w-full h-full overflow-y-scroll px-6 md:px-10 pt-3 flex flex-col gap-3">
       <span className="w-fit flex flex-row ml-auto mr-auto text-xs px-4 py-2 text-dark-secondary text-center bg-[#ffeecd] rounded shadow mb-5">
         {ui.language === 'en'
-          ? `Messages to ${name} are not end-to-end encrypted. So don't send private chats and things that are confidential (ex: ID card, password, etc)`
-          : `Pesan ke ${name} tidak dienkripsi end-to-end. Jadi jangan mengirim percakapan pribadi dan hal-hal yang bersifat rahasia (ex: KTP, password, dll)`}
+          ? `Messages to ${name} are not end-to-end encrypted. Don't send private conversations or confidential information (e.g. ID cards, passwords).`
+          : `Pesan ke ${name} tidak dienkripsi end-to-end. Jangan mengirim percakapan pribadi atau informasi rahasia (contoh: KTP, kata sandi).`}
       </span>
       {!messages.isLoaded && <MessagesSkeleton />}
       {groupDates.map((date, index) => (

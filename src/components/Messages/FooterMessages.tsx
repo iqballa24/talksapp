@@ -8,7 +8,6 @@ import { asyncSendMessages } from "@/store/messages/action";
 
 import data from "@emoji-mart/data";
 import Picker from "@emoji-mart/react";
-import { AnimatePresence, motion } from "framer-motion";
 import { uiActions } from "@/store/ui";
 
 const FooterMessages = () => {
@@ -124,7 +123,7 @@ const FooterMessages = () => {
           value={textMessage}
           name="message"
           placeholder={
-            ui.language === "en" ? "Type a message" : "Ketikan pesan"
+            ui.language === "en" ? "Type a message" : "Ketik pesan"
           }
           changeHandler={changeHandler}
           enterHandler={() => sendMessageHandler(textMessage)}
@@ -140,13 +139,17 @@ const FooterMessages = () => {
             place="top"
           />
         </>
-        <AnimatePresence>
+        <>
           {showEmoji && (
-            <motion.div
+            <div
+              className="fixed inset-0 z-20"
+              aria-hidden="true"
+              onClick={toggleEmojiPicker}
+            />
+          )}
+          {showEmoji && (
+            <div
               key="emojiPicker"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
               className="absolute -top-[450px] z-30"
             >
               <Picker
@@ -159,9 +162,9 @@ const FooterMessages = () => {
                   onEmojiClick(e.native)
                 }
               />
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
+        </>
       </div>
     </Fragment>
   );

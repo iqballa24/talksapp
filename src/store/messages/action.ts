@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { messageSliceAction } from '@/store/messages';
 import { sendMessageGroup, sendMessagePersonal } from '@/lib/firebase/API';
 import { RootState } from '@/store';
+import { t } from '@/lib/i18n';
 
 function asyncGetMessages({ chatId, collection }: DocumentData) {
   return async (dispatch: Dispatch) => {
@@ -20,7 +21,7 @@ function asyncGetMessages({ chatId, collection }: DocumentData) {
       if (err instanceof Error) {
         toast.error(err.message);
       } else {
-        toast.error('Something went wrong');
+        toast.error(t('Something went wrong', 'Terjadi kesalahan'));
         console.log('Unexpected error', err);
       }
     }
@@ -60,7 +61,7 @@ function asyncSendMessages({
       if (err instanceof Error) {
         toast.error(err.message);
       } else {
-        toast.error('Something went wrong');
+        toast.error(t('Something went wrong', 'Terjadi kesalahan'));
         console.log('Unexpected error', err);
       }
     }

@@ -11,14 +11,8 @@ const BoxMessage: React.FC<{
     <Transition appear show={visible} as={Fragment}>
       <Transition.Child
         as={Fragment}
-        enter="ease-out duration-300"
-        enterFrom="opacity-0 scale-95"
-        enterTo="opacity-100 scale-100"
-        leave="ease-in duration-200"
-        leaveFrom="opacity-100 scale-100"
-        leaveTo="opacity-0 scale-95"
       >
-        <div className="animate-enter max-w-lg w-full bg-white shadow-lg rounded-lg pointer-events-auto flex flex-col md:flex-row ring-1 ring-black ring-opacity-5">
+        <div className="max-w-lg w-full bg-white shadow-lg rounded-lg pointer-events-auto flex flex-col md:flex-row ring-1 ring-black ring-opacity-5">
           <div className="flex-1 p-4">
             <div className="flex flex-col gap-4 md:gap-2 md:flex-row items-center">
               <div className="flex-shrink-0">

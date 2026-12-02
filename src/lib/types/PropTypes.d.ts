@@ -24,7 +24,6 @@ export type EditAvatarProps = {
 
 export type ItemSettingProps = {
   children: React.ReactNode;
-  duration: number;
   onClick: () => void;
 };
 

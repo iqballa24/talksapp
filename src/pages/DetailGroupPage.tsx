@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/useRedux';
 import useWindowSize from '@/lib/hooks/useWindowSize';
@@ -59,18 +58,15 @@ const DetailGroupPage = () => {
   return (
     <>
       <Header name={selectedGroup.subject} pathBack={pathBack} />
-      <motion.section
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{
-          default: { ease: 'linear' },
-        }}
+      <section
         className="flex flex-col bg-white dark:bg-dark-third h-full"
       >
         <div className="flex ml-auto mr-auto py-7">
           <RoundedImage src={selectedGroup.photoURL} />
         </div>
-        <BoxText title="Subject" text={selectedGroup.subject} />
+        <BoxText
+          title={language === 'en' ? 'Subject' : 'Nama grup'}
+          text={selectedGroup.subject} />
         <BoxText
           title={language === 'en' ? 'Description' : 'Deskripsi'}
           text={selectedGroup.description}
@@ -84,7 +80,7 @@ const DetailGroupPage = () => {
           isShow={ui.showModalAddNewMembers}
           onClose={toggleModalAddNewMembers}
         />
-      </motion.section>
+      </section>
     </>
   );
 };

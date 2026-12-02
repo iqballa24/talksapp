@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Header } from '@/components/UI';
 import { Editbox, EditAvatar } from '@/components/Profile';
 import { useAppSelector, useAppDispatch } from '@/lib/hooks/useRedux';
@@ -63,17 +62,12 @@ const ProfilePage = () => {
   return (
     <>
       <Header name={nameHeader} pathBack="/" />
-      <motion.section
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{
-          default: { ease: 'linear' },
-        }}
+      <section
         className="flex flex-col bg-grey-secondary dark:bg-dark-third h-full"
       >
         <EditAvatar img={img} onImgChange={imgChangeHandler} />
         <Editbox
-          title={language === 'en' ? 'Your name' : 'Nama kamu'}
+          title={language === 'en' ? 'Your name' : 'Nama Anda'}
           value={name}
           onChange={nameChangeHandler}
           onSave={onSaveName}
@@ -81,7 +75,7 @@ const ProfilePage = () => {
         <p className="text-sm text-gray-400 px-4 sm:px-7 pt-3 pb-6 leading-6">
           {language === 'en'
             ? 'This is your username. This name will be visible to your TalksApp Contacts.'
-            : 'Ini username Anda. Nama ini akan terlihat oleh Kontak TalksApp Anda.'}
+            : 'Ini username Anda. Nama ini akan terlihat oleh kontak TalksApp Anda.'}
         </p>
         <Editbox
           title={language === 'en' ? 'About' : 'Tentang'}
@@ -89,7 +83,7 @@ const ProfilePage = () => {
           onChange={aboutChangeHandler}
           onSave={onSaveAbout}
         />
-      </motion.section>
+      </section>
     </>
   );
 };

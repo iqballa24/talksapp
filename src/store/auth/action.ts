@@ -15,6 +15,7 @@ import { chatsSliceAction } from "@/store/chats";
 import { usersSliceAction } from "@/store/users";
 import { messageSliceAction } from "@/store/messages";
 import { groupsSliceAction } from "@/store/groups";
+import { t } from '@/lib/i18n';
 
 function asyncRegisterUser({ email, password, username }: registerTypes) {
   return async () => {
@@ -44,10 +45,10 @@ function asyncLoginUser({ email, password }: FormLoginTypes) {
       const { displayName, photoURL, about } = user[0];
 
       if (!emailVerified) {
-        return toast.error("Verify your email to activate your account");
+        return toast.error(t('Verify your email to activate your account', 'Verifikasi email Anda untuk mengaktifkan akun'));
       }
 
-      toast.success("Login successful");
+      toast.success(t('Login successful', 'Berhasil masuk'));
       dispatch(
         authSliceAction.setCurrentUser({
           displayName,

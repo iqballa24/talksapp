@@ -8,7 +8,6 @@ import {
   MdOutlineArchive,
   MdOutlineUnarchive,
 } from 'react-icons/md';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Searchbar } from '@/components/UI';
 import { useAppDispatch, useAppSelector } from '@/lib/hooks/useRedux';
 import { messageSliceAction } from '@/store/messages';
@@ -84,18 +83,11 @@ const HeaderPersonal = () => {
         />
       </div>
       <div className="relative flex flex-row gap-5 justify-center items-center text-dark-secondary dark:text-grey h-full">
-        <AnimatePresence>
+        <>
           {showSearch ? (
-            <motion.div
+            <div
               key="searchbar"
-              initial={{ width: 0 }}
-              animate={{ width: '100%' }}
-              exit={{ opacity: 0 }}
-              transition={{
-                stiffness: 260,
-                damping: 20,
-              }}
-              className="flex flex-row items-center"
+              className="flex flex-row items-center w-full"
             >
               <Searchbar
                 onSearch={onSearch}
@@ -107,7 +99,7 @@ const HeaderPersonal = () => {
                 onClick={toggleSearch}
                 className="cursor-pointer hover:text-red-400"
               />
-            </motion.div>
+            </div>
           ) : (
             <MdSearch
               size={22}
@@ -115,7 +107,7 @@ const HeaderPersonal = () => {
               onClick={toggleSearch}
             />
           )}
-        </AnimatePresence>
+        </>
         {selectedChat.status === 'active' ? (
           <>
             <MdOutlineArchive

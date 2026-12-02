@@ -1,6 +1,5 @@
 import React from 'react';
 import { Tooltip } from 'react-tooltip';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { MdArrowBack } from 'react-icons/md';
 import { useAppSelector } from '@/lib/hooks/useRedux';
@@ -16,10 +15,7 @@ const Header: React.FC<HeaderProps> = ({ pathBack, name }) => {
     <header
       className={`flex flex-col-reverse ${bgColor} dark:bg-dark md:min-h-[108px] p-5 z-20`}
     >
-      <motion.div
-        initial={{ x: -30 }}
-        animate={{ x: 0 }}
-        transition={{ ease: 'easeOut', duration: 0.4 }}
+      <div
         className="flex flex-row space-x-5 items-center"
       >
         <Link to={pathBack}>
@@ -32,7 +28,7 @@ const Header: React.FC<HeaderProps> = ({ pathBack, name }) => {
         <h1 className="text-white dark:text-grey text-lg font-medium">
           {name}
         </h1>
-      </motion.div>
+      </div>
       <Tooltip className="z-30" anchorId="back" content={language === 'en' ? "Back" : "Kembali"} place="bottom" />
     </header>
   );

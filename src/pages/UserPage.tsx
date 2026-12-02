@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '@/lib/hooks/useRedux';
 import useWindowSize from '@/lib/hooks/useWindowSize';
@@ -24,12 +23,7 @@ const UserPage = () => {
   return (
     <>
       <Header name={selectedUser.displayName} pathBack={pathBack} />
-      <motion.section
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{
-          default: { ease: 'linear' },
-        }}
+      <section
         className="flex flex-col bg-white dark:bg-dark-third h-full"
       >
         <div className="flex ml-auto mr-auto py-7">
@@ -47,7 +41,7 @@ const UserPage = () => {
           text={selectedUser.about}
         />
         <BoxText title="Email" text={selectedUser.email} />
-      </motion.section>
+      </section>
     </>
   );
 };

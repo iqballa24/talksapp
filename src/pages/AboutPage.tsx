@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Tooltip } from 'react-tooltip';
 import { Header } from '@/components/UI';
 import { aboutPageContent } from '@/constant';
@@ -12,9 +11,7 @@ const AboutPage = () => {
   return (
     <>
       <Header name={nameHeader} pathBack="/settings" />
-      <motion.section
-        initial={{ y: 70 }}
-        animate={{ y: 0 }}
+      <section
         className="flex flex-col text-dark-secondary dark:text-grey/50 space-y-5 py-5 px-5 sm:px-7 overflow-y-scroll select-none"
       >
         <div className="flex flex-col items-center space-y-2 py-5">
@@ -67,7 +64,7 @@ const AboutPage = () => {
             </li>
           ))}
         </ul>
-      </motion.section>
+      </section>
     </>
   );
 };
